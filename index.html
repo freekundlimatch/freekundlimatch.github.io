@@ -14,4 +14,404 @@
       line-height: 1.5;
       padding: 20px 14px;
     }
-    .container { max-width: 860px; margin:…
+    .container { max-width: 860px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 22px; }
+    header h1 { font-size: 2rem; color: #9a3412; margin-bottom: 6px; }
+    header p { color: #7c2d12; font-size: 1rem; }
+    .ad-box {
+      background: #fff;
+      border: 1px dashed #fdba74;
+      color: #9a3412;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(154, 52, 18, 0.1);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .person-box h2 {
+      font-size: 1.15rem;
+      color: #c2410c;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #fed7aa;
+      padding-bottom: 6px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      margin-top: 10px;
+      color: #7c2d12;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #fdba74;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      border-color: #ea580c;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+    .btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      background: #c2410c;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn:hover { background: #9a3412; }
+    .btn-secondary {
+      background: #7c2d12;
+      margin-top: 12px;
+      padding: 10px;
+      font-size: 0.95rem;
+    }
+    #result { display: none; }
+    .score-banner {
+      text-align: center;
+      padding: 18px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      margin-bottom: 18px;
+    }
+    .score-number { font-size: 2.7rem; font-weight: 800; color: #c2410c; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.92rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #fed7aa;
+      text-align: left;
+    }
+    th { background: #ffedd5; color: #9a3412; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fee2e2; color: #991b1b; }
+    .note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: #7c2d12;
+      background: #fff7ed;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9a3412;
+      margin-top: 20px;
+    }
+    @media print {
+      .ad-box, form, .btn-secondary, footer { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Free Kundli Match</h1>
+      <p>असली वैदिक अष्टकूट मिलान (36 गुण मिलान) &bull; चंद्र राशि और नक्षत्र आधारित</p>
+    </header>
+
+    <!-- Google AdSense Top Placeholder -->
+    <div class="ad-box">Ad Space (यहाँ Google AdSense कोड लगाएं)</div>
+
+    <div class="card">
+      <form id="matchForm">
+        <div class="grid">
+          <div class="person-box">
+            <h2>वर का विवरण (Boy's Details)</h2>
+            <label for="boyName">पूरा नाम</label>
+            <input type="text" id="boyName" placeholder="वर का नाम लिखें" required />
+            <label for="boyDob">जन्म तिथि (Date of Birth)</label>
+            <input type="date" id="boyDob" required />
+            <label for="boyTime">जन्म समय (Time of Birth - IST)</label>
+            <input type="time" id="boyTime" required />
+            <label for="boyCity">जन्म स्थान (City)</label>
+            <select id="boyCity" required></select>
+          </div>
+
+          <div class="person-box">
+            <h2>वधू का विवरण (Girl's Details)</h2>
+            <label for="girlName">पूरा नाम</label>
+            <input type="text" id="girlName" placeholder="वधू का नाम लिखें" required />
+            <label for="girlDob">जन्म तिथि (Date of Birth)</label>
+            <input type="date" id="girlDob" required />
+            <label for="girlTime">जन्म समय (Time of Birth - IST)</label>
+            <input type="time" id="girlTime" required />
+            <label for="girlCity">जन्म स्थान (City)</label>
+            <select id="girlCity" required></select>
+          </div>
+        </div>
+        <button type="submit" class="btn">कुंडली मिलान करें (Match Kundli)</button>
+      </form>
+    </div>
+
+    <div class="card" id="result">
+      <div class="score-banner">
+        <div id="pairTitle" style="font-weight: 700; font-size: 1.15rem; margin-bottom: 4px;"></div>
+        <div class="score-number" id="totalScore">0 / 36</div>
+        <div id="verdict" style="font-weight: 700; color: #9a3412;"></div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-box" id="boyInfo"></div>
+        <div class="info-box" id="girlInfo"></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>कूट (Koota)</th>
+            <th>वर</th>
+            <th>वधू</th>
+            <th>प्राप्त गुण</th>
+            <th>अधिकतम</th>
+          </tr>
+        </thead>
+        <tbody id="kootaRows"></tbody>
+      </table>
+
+      <div class="note" id="doshaNote"></div>
+      <div class="note">
+        <strong>नोट:</strong> यह कैलकुलेटर Lahiri Ayanamsa के साथ खगोलीय चंद्र गणना (Sidereal Moon Longitude) और वैदिक अष्टकूट तालिका का उपयोग करके नक्षत्र व राशि निकालता है। विवाह जैसे महत्वपूर्ण निर्णयों के लिए किसी अनुभवी ज्योतिषी से पूर्ण लग्न कुंडली और नवांश (D9) की जाँच भी करवाएँ।
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="window.print()">रिपोर्ट प्रिंट / PDF सेव करें</button>
+    </div>
+
+    <footer>
+      &copy; 2026 FreeKundliMatch &bull; freekundlimatch@gmail.com
+    </footer>
+  </div>
+
+  <script>
+    const cities = [
+      "Jamshedpur", "Ranchi", "Patna", "Gaya", "Bhagalpur", "Dhanbad",
+      "Kolkata", "New Delhi", "Mumbai", "Pune", "Bengaluru", "Chennai",
+      "Hyderabad", "Lucknow", "Varanasi", "Kanpur", "Prayagraj", "Jaipur",
+      "Bhopal", "Indore", "Raipur", "Bilaspur", "Bhubaneswar", "Guwahati",
+      "Ahmedabad", "Surat", "Chandigarh", "Nagpur", "Kochi", "Visakhapatnam"
+    ];
+    cities.forEach(c => {
+      document.getElementById("boyCity").add(new Option(c, c));
+      document.getElementById("girlCity").add(new Option(c, c));
+    });
+
+    const RASHIS = ["मेष (Aries)", "वृषभ (Taurus)", "मिथुन (Gemini)", "कर्क (Cancer)", "सिंह (Leo)", "कन्या (Virgo)", "तुला (Libra)", "वृश्चिक (Scorpio)", "धनु (Sagittarius)", "मकर (Capricorn)", "कुंभ (Aquarius)", "मीन (Pisces)"];
+    const RASHI_LORDS = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4]; // 0=Sun,1=Moon,2=Mars,3=Merc,4=Jup,5=Ven,6=Sat
+    const NAKSHATRAS = [
+      "अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशिरा", "आर्द्रा", "पुनर्वसु", "पुष्य", "आश्लेषा",
+      "मघा", "पूर्व फाल्गुनी", "उत्तर फाल्गुनी", "हस्त", "चित्रा", "स्वाती", "विशाखा", "अनुराधा", "ज्येष्ठा",
+      "मूल", "पूर्वाषाढ़ा", "उत्तराषाढ़ा", "श्रवण", "धनिष्ठा", "शतभिषा", "पूर्व भाद्रपद", "उत्तर भाद्रपद", "रेवती"
+    ];
+
+    // Varna by Rashi: 0=Shudra, 1=Vaishya, 2=Kshatriya, 3=Brahmin
+    const RASHI_VARNA = [2, 1, 0, 3, 2, 1, 0, 3, 2, 1, 0, 3];
+    const VARNA_NAME = ["शूद्र", "वैश्य", "क्षत्रिय", "ब्राह्मण"];
+
+    // Vashya by Rashi: 0=Chatushpada,1=Manav,2=Jalachara,3=Vanchara,4=Keeta
+    const RASHI_VASHYA = [0, 0, 1, 2, 3, 1, 1, 4, 1, 0, 1, 2];
+    const VASHYA_NAME = ["चतुष्पद", "मानव", "जलचर", "वनचर", "कीट"];
+    const VASHYA_SCORE = [
+      [2, 1, 1, 0, 1],
+      [1, 2, 0.5, 0, 1],
+      [1, 0.5, 2, 1, 1],
+      [0, 0, 1, 2, 0],
+      [1, 1, 1, 0, 2]
+    ];
+
+    // Gana by Nakshatra (0..26): 0=Deva, 1=Manushya, 2=Rakshasa
+    const NAK_GANA = [0,1,2,1,0,1,0,0,2, 2,1,1,0,2,0,2,0,2, 2,1,1,0,2,2,1,1,0];
+    const GANA_NAME = ["देव", "मनुष्य", "राक्षस"];
+    const GANA_SCORE = [[6,6,1],[5,6,0],[1,0,6]]; // [boy][girl]
+
+    // Nadi by Nakshatra (0..26): 0=Adi, 1=Madhya, 2=Antya
+    const NAK_NADI = [0,1,2,2,1,0,0,1,2, 0,1,2,2,1,0,0,1,2, 0,1,2,2,1,0,0,1,2];
+    const NADI_NAME = ["आदि", "मध्य", "अंत्य"];
+
+    // Yoni by Nakshatra (0..26): 14 animals
+    const NAK_YONI = [0,1,2,3,3,4,5,2,5, 6,6,7,8,9,8,9,10,10, 4,11,12,11,13,0,13,7,1];
+    const YONI_NAME = ["अश्व","गज","मेष","सर्प","श्वान","मार्जार","मूषक","गौ","महिष","व्याघ्र","मृग","वानर","नकुल","सिंह"];
+
+    // Planetary friendship table (0=Sun,1=Moon,2=Mars,3=Merc,4=Jup,5=Ven,6=Sat): 1=Friend,0=Neutral,-1=Enemy
+    const P_REL = [
+      [ 1,  1,  1,  0,  1, -1, -1],
+      [ 1,  1,  0,  1,  0,  0,  0],
+      [ 1,  1,  1, -1,  1,  0,  0],
+      [ 1, -1,  0,  1,  0,  1,  0],
+      [ 1,  1,  1, -1,  1, -1,  0],
+      [-1, -1,  0,  1,  0,  1,  1],
+      [-1, -1, -1,  1,  0,  1,  1]
+    ];
+
+    function norm360(x) { return ((x % 360) + 360) % 360; }
+
+    function getJulianDay(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const [hh, mm] = timeStr.split(":").map(Number);
+      // Convert IST (UTC+5:30) to UTC hours
+      const utcHours = hh + mm / 60 - 5.5;
+      let year = y, month = m;
+      if (month <= 2) { year -= 1; month += 12; }
+      const A = Math.floor(year / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      const JD = Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + d + utcHours / 24 + B - 1524.5;
+      return JD;
+    }
+
+    function getSiderealMoon(dateStr, timeStr) {
+      const jd = getJulianDay(dateStr, timeStr);
+      const d = jd - 2451545.0;
+      // Tropical Moon longitude (compact Meeus formula)
+      const L = norm360(218.3164477 + 13.17639648 * d);
+      const M = norm360(134.9633964 + 13.06499295 * d) * Math.PI / 180;
+      const Ms = norm360(357.5291092 + 0.98560028 * d) * Math.PI / 180;
+      const D = norm360(297.8501921 + 12.19074912 * d) * Math.PI / 180;
+      const F = norm360(93.2720950 + 13.22935024 * d) * Math.PI / 180;
+      const lonTrop = L + 6.289 * Math.sin(M) + 1.274 * Math.sin(2 * D - M) + 0.658 * Math.sin(2 * D)
+        + 0.214 * Math.sin(2 * M) - 0.186 * Math.sin(Ms) - 0.114 * Math.sin(2 * F);
+      // Lahiri Ayanamsa approximation
+      const ayanamsa = 23.857 + 0.013969 * (d / 365.25);
+      const sid = norm360(lonTrop - ayanamsa);
+      const rashi = Math.floor(sid / 30);
+      const nakIdx = Math.floor(sid / (360 / 27));
+      const pada = Math.floor((sid % (360 / 27)) / (360 / 108)) + 1;
+      return { sid, rashi, nakIdx, pada };
+    }
+
+    function getGrahaMaitri(br, gr) {
+      const bl = RASHI_LORDS[br], gl = RASHI_LORDS[gr];
+      if (bl === gl) return 5;
+      const r1 = P_REL[bl][gl], r2 = P_REL[gl][bl];
+      if (r1 === 1 && r2 === 1) return 5;
+      if ((r1 === 1 && r2 === 0) || (r1 === 0 && r2 === 1)) return 4;
+      if (r1 === 0 && r2 === 0) return 3;
+      if ((r1 === 1 && r2 === -1) || (r1 === -1 && r2 === 1)) return 1;
+      if ((r1 === 0 && r2 === -1) || (r1 === -1 && r2 === 0)) return 0.5;
+      return 0;
+    }
+
+    function getBhakoot(br, gr) {
+      const diff = ((gr - br + 12) % 12) + 1;
+      const bad = [2, 6, 8, 12];
+      return bad.includes(diff) ? 0 : 7;
+    }
+
+    function getTara(bn, gn) {
+      const t1 = ((gn - bn + 27) % 27) % 9;
+      const t2 = ((bn - gn + 27) % 27) % 9;
+      const bad = [2, 4, 6]; // Vipat, Pratyak, Naidhana (0-indexed: 3rd,5th,7th)
+      const s1 = bad.includes(t1) ? 0 : 1.5;
+      const s2 = bad.includes(t2) ? 0 : 1.5;
+      return s1 + s2;
+    }
+
+    function getYoniScore(by, gy) {
+      if (by === gy) return 4;
+      const enemies = [[0,8],[1,13],[2,11],[3,12],[4,10],[5,6],[7,9]];
+      for (const [a, b] of enemies) {
+        if ((by === a && gy === b) || (by === b && gy === a)) return 0;
+      }
+      return 2;
+    }
+
+    document.getElementById("matchForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const bName = document.getElementById("boyName").value.trim();
+      const gName = document.getElementById("girlName").value.trim();
+      const boy = getSiderealMoon(document.getElementById("boyDob").value, document.getElementById("boyTime").value);
+      const girl = getSiderealMoon(document.getElementById("girlDob").value, document.getElementById("girlTime").value);
+
+      const varna = RASHI_VARNA[boy.rashi] >= RASHI_VARNA[girl.rashi] ? 1 : 0;
+      const vashya = VASHYA_SCORE[RASHI_VASHYA[boy.rashi]][RASHI_VASHYA[girl.rashi]];
+      const tara = getTara(boy.nakIdx, girl.nakIdx);
+      const yoni = getYoniScore(NAK_YONI[boy.nakIdx], NAK_YONI[girl.nakIdx]);
+      const maitri = getGrahaMaitri(boy.rashi, girl.rashi);
+      const gana = GANA_SCORE[NAK_GANA[boy.nakIdx]][NAK_GANA[girl.nakIdx]];
+      const bhakoot = getBhakoot(boy.rashi, girl.rashi);
+      const nadi = NAK_NADI[boy.nakIdx] === NAK_NADI[girl.nakIdx] ? 0 : 8;
+
+      const rows = [
+        ["वर्ण (Varna)", VARNA_NAME[RASHI_VARNA[boy.rashi]], VARNA_NAME[RASHI_VARNA[girl.rashi]], varna, 1],
+        ["वश्य (Vashya)", VASHYA_NAME[RASHI_VASHYA[boy.rashi]], VASHYA_NAME[RASHI_VASHYA[girl.rashi]], vashya, 2],
+        ["तारा (Tara)", NAKSHATRAS[boy.nakIdx], NAKSHATRAS[girl.nakIdx], tara, 3],
+        ["योनि (Yoni)", YONI_NAME[NAK_YONI[boy.nakIdx]], YONI_NAME[NAK_YONI[girl.nakIdx]], yoni, 4],
+        ["ग्रह मैत्री (Graha Maitri)", RASHIS[boy.rashi], RASHIS[girl.rashi], maitri, 5],
+        ["गण (Gana)", GANA_NAME[NAK_GANA[boy.nakIdx]], GANA_NAME[NAK_GANA[girl.nakIdx]], gana, 6],
+        ["भकूट (Bhakoot)", RASHIS[boy.rashi], RASHIS[girl.rashi], bhakoot, 7],
+        ["नाड़ी (Nadi)", NADI_NAME[NAK_NADI[boy.nakIdx]], NADI_NAME[NAK_NADI[girl.nakIdx]], nadi, 8]
+      ];
+
+      const total = rows.reduce((sum, r) => sum + r[3], 0);
+      document.getElementById("pairTitle").textContent = `${bName} और ${gName}`;
+      document.getElementById("totalScore").textContent = `${total} / 36`;
+
+      let verdict = "सामान्य मिलान (Average Match)";
+      if (total >= 28) verdict = "उत्तम मिलान (Excellent Match)";
+      else if (total >= 21) verdict = "अच्छा मिलान (Good Match)";
+      else if (total >= 18) verdict = "स्वीकार्य मिलान (Acceptable Match)";
+      else verdict = "कम गुण मिलान — ज्योतिषी से परामर्श लें";
+      document.getElementById("verdict").textContent = verdict;
+
+      document.getElementById("boyInfo").innerHTML = `<strong>${bName}</strong><br>राशि: ${RASHIS[boy.rashi]}<br>नक्षत्र: ${NAKSHATRAS[boy.nakIdx]} (चरण ${boy.pada})`;
+      document.getElementById("girlInfo").innerHTML = `<strong>${gName}</strong><br>राशि: ${RASHIS[girl.rashi]}<br>नक्षत्र: ${NAKSHATRAS[girl.nakIdx]} (चरण ${girl.pada})`;
+
+      const tbody = document.getElementById("kootaRows");
+      tbody.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><strong>${r[3]}</strong></td><td>${r[4]}</td></tr>`).join("");
+
+      const nadiMsg = nadi === 0 ? `<span class="badge badge-warn">नाड़ी दोष मौजूद है</span>` : `<span class="badge badge-ok">नाड़ी दोष नहीं है</span>`;
+      const bhakootMsg = bhakoot === 0 ? `<span class="badge badge-warn">भकूट दोष संभव</span>` : `<span class="badge badge-ok">भकूट दोष नहीं है</span>`;
+      document.getElementById("doshaNote").innerHTML = `<strong>प्रमुख दोष जाँच:</strong> ${nadiMsg} &nbsp; ${bhakootMsg}`;
+
+      document.getElementById("result").style.display = "block";
+      document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
