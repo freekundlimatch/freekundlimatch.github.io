@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://freekundlimatch.github.io/sitemap.xml
